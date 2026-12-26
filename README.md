@@ -1,6 +1,7 @@
 <h1 align="center">UOT Assistant</h1>
 <p align="center"><i>Ask in Arabic or English. Open the passage behind the answer.</i></p>
 <p align="center">
+  <a href="https://github.com/ch4ngingstar/uot-assistant/actions/workflows/ci.yml"><img alt="Tests" src="https://github.com/ch4ngingstar/uot-assistant/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Arabic and English" src="https://img.shields.io/badge/Arabic%20%2B%20English-164D73">
   <img alt="Local generation with Ollama" src="https://img.shields.io/badge/Ollama-local-246858">
   <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-375B83">
