@@ -1,0 +1,23 @@
+{
+ "run": "ollama_closedbook",
+ "questions": 87,
+ "answerable": 71,
+ "overall_accuracy": 0.3333,
+ "answer_accuracy": 0.3099,
+ "answer_accuracy_strict": 0.169,
+ "overall_accuracy_strict": 0.2184,
+ "fact_recall": 0.2516,
+ "token_f1": 0.09,
+ "false_refusal_rate": 0.1549,
+ "citation_precision": null,
+ "abstain_precision": 0.3889,
+ "abstain_recall": 0.4375,
+ "abstain_f1": 0.4118,
+ "first_token_s_mean": 0.23,
+ "total_s_mean": 3.97,
+ "total_s_p95": 10.12,
+ "retrieve_ms_mean": null,
+ "rerank_ms_mean": null,
+ "answer_accuracy_en": 0.2857,
+ "answer_accuracy_ar": 0.3333
+}

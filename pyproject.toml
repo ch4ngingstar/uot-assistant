@@ -1,0 +1,40 @@
+[project]
+name = "uot-rag"
+version = "1.0.0"
+description = "Retrieval-Augmented Generation system for University of Technology (Iraq) documents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.6",
+    "sentence-transformers>=3.4",
+    "chromadb>=1.0",
+    "beautifulsoup4>=4.12",
+    "pymupdf>=1.25",
+    "python-docx>=1.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.20",
+    "ollama>=0.4",
+    "google-genai>=1.0",
+    "python-dotenv>=1.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+    "tqdm>=4.66",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

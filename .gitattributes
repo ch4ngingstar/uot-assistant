@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.parquet binary
+*.gz binary
+*.geojson linguist-generated=true
+*.csv linguist-generated=true
+uv.lock linguist-generated=true

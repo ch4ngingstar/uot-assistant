@@ -1,0 +1,23 @@
+{
+ "run": "ollama",
+ "questions": 87,
+ "answerable": 71,
+ "overall_accuracy": 0.931,
+ "answer_accuracy": 0.9155,
+ "answer_accuracy_strict": 0.8732,
+ "overall_accuracy_strict": 0.8966,
+ "fact_recall": 0.9019,
+ "token_f1": 0.3437,
+ "false_refusal_rate": 0.0282,
+ "citation_precision": 0.7684,
+ "abstain_precision": 0.8889,
+ "abstain_recall": 1.0,
+ "abstain_f1": 0.9412,
+ "first_token_s_mean": 1.2,
+ "total_s_mean": 6.46,
+ "total_s_p95": 12.83,
+ "retrieve_ms_mean": 85.0,
+ "rerank_ms_mean": 924.5,
+ "answer_accuracy_en": 0.8571,
+ "answer_accuracy_ar": 0.9722
+}

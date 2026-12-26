@@ -1,0 +1,5 @@
+﻿split,variant,questions,hit@1,hit@5,mrr,hit@5_crosslingual,latency_ms
+dev,baseline,13,0.4615,0.6923,0.5526,0.5,723.5348
+dev,translated,13,0.6154,0.8462,0.7179,0.75,1517.3646
+test,baseline,71,0.7183,0.9014,0.8084,0.85,720.6199
+test,translated,71,0.7465,0.9296,0.8323,0.95,1539.0385

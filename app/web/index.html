@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UOT Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163a5f'/%3E%3Cpath d='M9 9v8a7 7 0 0 0 14 0V9' stroke='%23e8b04b' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 9v8a7 7 0 0 0 14 0V9"/></svg>
+      <div>
+        <div class="brand-name" data-i18n="brand">UOT Assistant</div>
+        <div class="brand-sub" data-i18n="brandSub">University of Technology · Iraq</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2 data-i18n="model">Answer model</h2>
+      <div class="seg" id="providerSeg" role="radiogroup">
+        <button type="button" data-provider="ollama" role="radio"><span data-i18n="local">Local</span><small id="ollamaName">offline</small></button>
+        <button type="button" data-provider="gemini" role="radio"><span>Gemini</span><small data-i18n="cloud">cloud API</small></button>
+      </div>
+      <p class="hint" id="providerHint"></p>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="retrieval">Retrieval</h2>
+      <label class="field">
+        <select id="mode">
+          <option value="hybrid_rerank" data-i18n="m_hr">Hybrid + re-ranker (best)</option>
+          <option value="hybrid" data-i18n="m_h">Hybrid (BM25 + vectors)</option>
+          <option value="dense" data-i18n="m_d">Vectors only (BGE-M3)</option>
+          <option value="bm25" data-i18n="m_b">Keywords only (BM25)</option>
+        </select>
+      </label>
+      <label class="field inline">
+        <span data-i18n="topk">Passages sent to the model</span>
+        <input id="topk" type="number" min="1" max="10" value="5">
+      </label>
+    </section>
+
+    <section class="panel grow">
+      <div class="panel-head">
+        <h2 data-i18n="library">Document library</h2>
+        <span class="count" id="docCount">–</span>
+      </div>
+      <input class="search" id="docFilter" type="search" data-i18n-ph="filter" placeholder="Filter documents…">
+      <ul class="docs" id="docList"></ul>
+      <label class="upload">
+        <input type="file" id="upload" accept=".pdf,.docx,.md,.txt" hidden>
+        <span data-i18n="upload">+ Add a document</span>
+      </label>
+      <p class="hint" id="uploadMsg"></p>
+    </section>
+
+    <footer class="side-foot">
+      <button type="button" id="langBtn" class="ghost">العربية</button>
+      <span id="indexInfo"></span>
+    </footer>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button type="button" class="ghost menu" id="menuBtn" aria-label="Menu">☰</button>
+      <span class="top-title" data-i18n="brand">UOT Assistant</span>
+      <button type="button" class="ghost" id="newChat" data-i18n="newChat">New chat</button>
+    </header>
+
+    <div class="thread" id="thread">
+      <div class="empty" id="empty">
+        <h1 data-i18n="hello">Ask about the University of Technology</h1>
+        <p data-i18n="helloSub">Answers come only from official university documents, with a citation for every claim. Ask in Arabic or English.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <form class="composer" id="form">
+      <textarea id="q" rows="1" dir="auto" data-i18n-ph="ask" placeholder="Ask a question… / اكتب سؤالك…" required></textarea>
+      <button type="submit" id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="disclaimer" data-i18n="disclaimer">Generated answers can contain mistakes. Check the cited source before acting on it.</p>
+  </main>
+</div>
+
+<template id="tplAnswer">
+  <article class="msg bot">
+    <div class="answer" dir="auto"><span class="typing"><i></i><i></i><i></i></span></div>
+    <div class="meta"></div>
+    <details class="sources" hidden>
+      <summary></summary>
+      <ol></ol>
+    </details>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
